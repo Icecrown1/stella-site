@@ -111,13 +111,13 @@ export default function DushanbePage() {
 
             <div className="mt-10">
               <a href="/hudzhand" className="text-crimson-500 font-medium hover:underline">
-                Студия в Худжанде →
+                Студии в Худжанде →
               </a>
             </div>
           </div>
         </section>
 
-        <BookingForm />
+        <BookingForm defaultCity="Душанбе" />
       </main>
       <Footer />
     </>

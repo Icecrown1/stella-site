@@ -8,9 +8,9 @@ import { getMastersByStudio } from '@/lib/masters';
 const SITE_URL = 'https://laserstella.com';
 
 export const metadata: Metadata = {
-  title: 'Студии STELLA — 4 адреса в Душанбе и Худжанде | Лазерная эпиляция',
+  title: 'Студии STELLA — 5 адресов в Душанбе и Худжанде | Лазерная эпиляция',
   description:
-    'Все студии лазерной эпиляции STELLA: три в Душанбе (Хусейнзода, Расулов, Завкибекова) и одна в Худжанде (проспект Р. Набиева). Адреса, ориентиры, мастера.',
+    'Все студии лазерной эпиляции STELLA: три в Душанбе (Хусейнзода, Расулов, Завкибекова) и две в Худжанде (проспект Р. Набиева, ул. К. Худжанди). Адреса, ориентиры, мастера.',
   alternates: { canonical: `${SITE_URL}/studii` }
 };
 
@@ -38,8 +38,8 @@ export default function StudiiPage() {
               Студии STELLA
             </h1>
             <p className="text-ink-900/70 max-w-lg mb-10">
-              Четыре студии — три в Душанбе и одна в Худжанде. Везде одинаковый
-              прайс, Гарантия гладкости и только мастера-женщины.
+              Пять студий: три в Душанбе и две в Худжанде. Везде Гарантия
+              гладкости на курсе из 9 процедур и только мастера-женщины.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-5">
@@ -87,7 +87,7 @@ export default function StudiiPage() {
                 Все студии Душанбе →
               </a>
               <a href="/hudzhand" className="text-crimson-500 font-medium hover:underline">
-                Студия в Худжанде →
+                Студии в Худжанде →
               </a>
             </div>
           </div>

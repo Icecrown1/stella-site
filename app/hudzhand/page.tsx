@@ -10,9 +10,9 @@ const SITE_URL = 'https://laserstella.com';
 const CITY = 'Худжанд' as const;
 
 export const metadata: Metadata = {
-  title: 'Лазерная эпиляция в Худжанде — студия STELLA, Гарантия результата',
+  title: 'Лазерная эпиляция в Худжанде — 2 студии STELLA, Гарантия результата',
   description:
-    'Лазерная эпиляция в Худжанде: студия STELLA — проспект Р. Набиева, ЖК «Худжанд Сити», салон «Бурда», 2 этаж. Только мастера-женщины.',
+    'Лазерная эпиляция в Худжанде: 2 студии STELLA — проспект Р. Набиева (ЖК «Худжанд Сити») и ул. К. Худжанди, 166. Первый визит от 75 сомони, только мастера-женщины.',
   alternates: { canonical: `${SITE_URL}/hudzhand` }
 };
 
@@ -49,19 +49,19 @@ export default function HudzhandPage() {
               Лазерная эпиляция в Худжанде
             </h1>
             <p className="mt-6 text-ink-900/75 leading-relaxed max-w-2xl">
-              Студия STELLA в Худжанде работает по тому же прайсу и с той же
-              Гарантией гладкости, что и студии в Душанбе. Все процедуры
-              проводит женщина-косметолог, в приватной обстановке.
+              В Худжанде у STELLA две студии, выбирайте ту, что ближе. На курсе из
+              9 процедур действует Гарантия гладкости. Все процедуры проводит
+              женщина-косметолог, в закрытом кабинете.
             </p>
 
             <a
               href="#zapis"
               className="mt-6 inline-block rounded-full bg-crimson-500 px-7 py-3.5 text-sm font-semibold text-sand-50 hover:bg-crimson-600 transition-colors"
             >
-              Записаться в студию в Худжанде
+              Записаться в Худжанде
             </a>
 
-            <div className="mt-10 grid gap-4 max-w-md">
+            <div className="mt-10 grid sm:grid-cols-2 gap-4">
               {studios.map((s) => {
                 const query = encodeURIComponent(`Худжанд, ${s.address}`);
                 const yandexHref = s.yandexMapUrl ?? `https://yandex.com/maps/?text=${query}`;
@@ -116,7 +116,7 @@ export default function HudzhandPage() {
           </div>
         </section>
 
-        <BookingForm />
+        <BookingForm defaultCity="Худжанд" />
       </main>
       <Footer />
     </>

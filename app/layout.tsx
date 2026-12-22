@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Unbounded, Manrope } from "next/font/google";
+import SiteEvents from "@/components/SiteEvents";
+import StickyCta from "@/components/StickyCta";
 import "./globals.css";
 
 const display = Unbounded({
@@ -18,14 +20,14 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://laserstella.com"),
   title: "STELLA — лазерная эпиляция в Душанбе и Худжанде",
   description:
-    "Лазерная эпиляция с Гарантией результата. Первая процедура — 100 сомони. Все мастера — женщины, приватность и деликатность. Студии в Душанбе и Худжанде.",
+    "Лазерная эпиляция с Гарантией результата. Первый визит от 75 сомони. Все мастера — женщины, приватность и деликатность. Студии в Душанбе и Худжанде.",
   alternates: {
     canonical: "https://laserstella.com/",
   },
   openGraph: {
     title: "STELLA — лазерная эпиляция в Душанбе и Худжанде",
     description:
-      "Лазерная эпиляция с Гарантией результата. Первая процедура — 100 сомони. Все мастера — женщины.",
+      "Лазерная эпиляция с Гарантией результата. Первый визит от 75 сомони. Все мастера — женщины.",
     url: "https://laserstella.com/",
     siteName: "STELLA",
     locale: "ru_TJ",
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "STELLA — лазерная эпиляция в Душанбе и Худжанде",
     description:
-      "Лазерная эпиляция с Гарантией результата. Первая процедура — 100 сомони.",
+      "Лазерная эпиляция с Гарантией результата. Первый визит от 75 сомони.",
     images: ["https://laserstella.com/images/og-cover.jpg"],
   },
 };
@@ -55,7 +57,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ru" className={`${display.variable} ${body.variable}`}>
-      <body className="font-body antialiased">{children}</body>
+      <body className="font-body antialiased">
+        {children}
+        <StickyCta />
+        <SiteEvents />
+      </body>
     </html>
   );
 }

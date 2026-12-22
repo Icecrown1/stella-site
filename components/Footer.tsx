@@ -1,7 +1,8 @@
 import { Instagram, MessageCircle } from 'lucide-react';
 import { STUDIOS } from '@/lib/studios';
+import { PHONE_LABEL, PHONE_TEL, siteWaLink } from '@/lib/contacts';
 
-const WHATSAPP_LINK = 'https://wa.me/message/CYJT333P3IPBG1';
+const WHATSAPP_LINK = siteWaLink('Хочу записаться на лазерную эпиляцию.');
 const INSTAGRAM_LINK =
   'https://www.instagram.com/stella_tajikistan?igsh=dm04c2cyY2RobDU3&utm_source=qr';
 
@@ -22,6 +23,12 @@ export default function Footer() {
             Профессиональная лазерная эпиляция в Душанбе и Худжанде. Гладкая
             кожа с Гарантией результата.
           </p>
+          <a
+            href={`tel:${PHONE_TEL}`}
+            className="mt-4 inline-block font-semibold text-sand-50 hover:underline"
+          >
+            {PHONE_LABEL}
+          </a>
           <div className="flex gap-3 mt-5">
             <a
               href={INSTAGRAM_LINK}
@@ -85,7 +92,7 @@ export default function Footer() {
       </div>
 
       <div className="container-page mt-6 pt-6 border-t border-sand-50/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-sand-50/40">
-        <p>© STELLA, 2024–2025</p>
+        <p>© STELLA, 2024–{new Date().getFullYear()}</p>
         <div className="flex gap-5">
           <a href="/privacy" className="hover:text-sand-50/70">Политика конфиденциальности</a>
           <a href="/oferta" className="hover:text-sand-50/70">Публичная оферта</a>

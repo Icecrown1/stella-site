@@ -7,6 +7,8 @@ import CityReviews from '@/components/CityReviews';
 import { STUDIOS, getStudioBySlug } from '@/lib/studios';
 import { getMastersByStudio } from '@/lib/masters';
 import { REVIEWS } from '@/lib/reviews';
+import { PHONE_LABEL, PHONE_TEL, siteWaLink } from '@/lib/contacts';
+import { reviewsLabel } from '@/lib/plural';
 
 const SITE_URL = 'https://laserstella.com';
 
@@ -75,6 +77,7 @@ export default function StudioPage({ params }: { params: { slug: string } }) {
       addressLocality: studio.city,
       addressCountry: 'TJ'
     },
+    telephone: PHONE_TEL,
     areaServed: studio.city
   };
 
@@ -118,23 +121,22 @@ export default function StudioPage({ params }: { params: { slug: string } }) {
             <p className="mt-6 text-ink-900/75 leading-relaxed">{studio.intro}</p>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              {studio.altegioUrl ? (
-                <a
-                  href={studio.altegioUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full bg-crimson-500 px-7 py-3.5 text-sm font-semibold text-sand-50 hover:bg-crimson-600 transition-colors"
-                >
-                  Записаться онлайн — выбрать время
-                </a>
-              ) : (
-                <a
-                  href="#zapis"
-                  className="rounded-full bg-crimson-500 px-7 py-3.5 text-sm font-semibold text-sand-50 hover:bg-crimson-600 transition-colors"
-                >
-                  Записаться в эту студию
-                </a>
-              )}
+              <a
+                href={siteWaLink(
+                  `Хочу записаться в студию: ${studio.city}, ${studio.address.split(',')[0]}.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-crimson-500 px-7 py-3.5 text-sm font-semibold text-sand-50 hover:bg-crimson-600 transition-colors"
+              >
+                Записаться в WhatsApp
+              </a>
+              <a
+                href={`tel:${PHONE_TEL}`}
+                className="rounded-full border border-crimson-500/30 px-6 py-3.5 text-sm font-medium text-crimson-500 hover:bg-crimson-500 hover:text-sand-50 transition-colors"
+              >
+                {PHONE_LABEL}
+              </a>
               <a
                 href={yandexHref}
                 target="_blank"
@@ -154,13 +156,21 @@ export default function StudioPage({ params }: { params: { slug: string } }) {
             </div>
 
             {studio.altegioUrl && (
-              <p className="mt-3 text-xs text-ink-900/45">
-                Онлайн-запись откроется в новом окне — там можно выбрать мастера,
-                зону и удобное время. Если удобнее по звонку —{' '}
+              <p className="mt-3 text-sm text-ink-900/70">
+                Первый визит от 75 сомони. Ещё можно{' '}
                 <a href="#zapis" className="text-crimson-500 hover:underline">
-                  оставьте заявку внизу страницы
-                </a>
-                .
+                  оставить заявку
+                </a>{' '}
+                или{' '}
+                <a
+                  href={studio.altegioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-crimson-500 hover:underline"
+                >
+                  выбрать время онлайн
+                </a>{' '}
+                (там указаны обычные цены).
               </p>
             )}
 
@@ -219,8 +229,8 @@ export default function StudioPage({ params }: { params: { slug: string } }) {
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-xs text-ink-900/30">
-                            Фото скоро
+                          <div className="w-full h-full flex items-center justify-center font-display font-bold text-4xl text-crimson-500/50">
+                            {m.name[0]}
                           </div>
                         )}
                       </div>
@@ -230,7 +240,7 @@ export default function StudioPage({ params }: { params: { slug: string } }) {
                       )}
                       {m.reviewsCount && (
                         <p className="text-xs text-ink-900/70 mt-0.5">
-                          {m.reviewsCount} отзывов
+                          {reviewsLabel(m.reviewsCount)}
                         </p>
                       )}
                     </div>
@@ -260,7 +270,7 @@ export default function StudioPage({ params }: { params: { slug: string } }) {
           </div>
         </section>
 
-        <BookingForm />
+        <BookingForm defaultCity={studio.city} />
       </main>
       <Footer />
     </>

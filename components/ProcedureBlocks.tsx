@@ -117,7 +117,7 @@ export function BulletList({ items }: { items: string[] }) {
   );
 }
 
-// Блок «Где делают» — все четыре студии Таджикистана
+// Блок «Где делают» — все студии Таджикистана
 export function StudiosLine() {
   return (
     <p className="text-sm text-ink-900/70 leading-relaxed">
@@ -136,6 +136,10 @@ export function StudiosLine() {
       в Душанбе и{' '}
       <a href="/studii/nabieva" className="text-crimson-500 hover:underline">
         проспект Р. Набиева
+      </a>
+      ,{' '}
+      <a href="/studii/hudzhandi" className="text-crimson-500 hover:underline">
+        К. Худжанди 166
       </a>{' '}
       в Худжанде.
     </p>

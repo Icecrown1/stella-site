@@ -15,6 +15,9 @@ export type Studio = {
   googleMapUrl?: string;
   // Ссылка онлайн-записи Altegio этой студии
   altegioUrl?: string;
+  // Карточки на картах: нужны для ссылок «оставить отзыв» (/otzyv)
+  googlePlaceId?: string;
+  yandexOrgId?: string;
   // Тексты для страницы студии /studii/[slug]
   pageTitle: string;
   metaDescription: string;
@@ -39,6 +42,8 @@ export const STUDIOS: Studio[] = [
       '/images/studios/huseynzoda-exterior.webp'
     ],
     altegioUrl: 'https://n1317313.alteg.io',
+    googlePlaceId: 'ChIJ8SULNhjRtTgRTIpShHoKIas',
+    yandexOrgId: '194808266909',
     yandexMapUrl:
       'https://yandex.ru/profile/194808266909?lang=ru&utm_source=copy_link&utm_medium=social&utm_campaign=share',
     googleMapUrl: 'https://maps.app.goo.gl/rDAbsSkodHdHKkZK9',
@@ -65,6 +70,9 @@ export const STUDIOS: Studio[] = [
       '/images/studios/rasulov-exterior.webp'
     ],
     altegioUrl: 'https://n1333851.alteg.io',
+    googlePlaceId: 'ChIJ20gii7kkr0YRTwO4nESq6S0',
+    yandexOrgId: '215296112401',
+    googleMapUrl: 'https://www.google.com/maps/search/?api=1&query=STELLA&query_place_id=ChIJ20gii7kkr0YRTwO4nESq6S0',
     yandexMapUrl: 'https://yandex.ru/maps/-/CTf8N0jG',
     pageTitle:
       'Студия STELLA на Расулова 9/1, Душанбе — лазерная эпиляция у «Душанбе Сити»',
@@ -91,6 +99,10 @@ export const STUDIOS: Studio[] = [
       '/images/studios/zavkibekova-exterior.webp'
     ],
     altegioUrl: 'https://n1369733.alteg.io',
+    googlePlaceId: 'ChIJE5eXtI3TtTgRPRC4D47u2Bg',
+    yandexOrgId: '14702924487',
+    yandexMapUrl: 'https://yandex.ru/maps/org/14702924487/',
+    googleMapUrl: 'https://www.google.com/maps/search/?api=1&query=STELLA&query_place_id=ChIJE5eXtI3TtTgRPRC4D47u2Bg',
     pageTitle:
       'Студия STELLA на Завкибекова 10, Душанбе — лазерная эпиляция в клинике «Гиппократ»',
     metaDescription:
@@ -116,6 +128,8 @@ export const STUDIOS: Studio[] = [
       '/images/studios/nabieva-exterior.webp'
     ],
     altegioUrl: 'https://n1413217.alteg.io',
+    googlePlaceId: 'ChIJTZj57UizsTgRHT92lwPOdIA',
+    yandexOrgId: '87083899241',
     yandexMapUrl: 'https://yandex.ru/maps/-/CTrE5QKx',
     googleMapUrl: 'https://share.google/jqswQym2gvmfbLGt5',
     pageTitle:
@@ -123,9 +137,24 @@ export const STUDIOS: Studio[] = [
     metaDescription:
       'Студия лазерной эпиляции STELLA в Худжанде: проспект Р. Набиева, ЖК «Худжанд Сити», салон «Бурда», 2 этаж. Рядом с ЗАГСом и Хукуматом. Мастера Манижа и Ангелина.',
     intro:
-      'Единственная студия STELLA в Худжанде находится в ЖК «Худжанд Сити» — на втором этаже салона «Бурда». Это центральная, легко узнаваемая точка города: рядом ЗАГС и Хукумат, добраться удобно из любого района Худжанда.',
+      'Эта студия STELLA в Худжанде находится в ЖК «Худжанд Сити» — на втором этаже салона «Бурда». Это центральная, легко узнаваемая точка города: рядом ЗАГС и Хукумат, добраться удобно из любого района Худжанда.',
     howToFind:
       'Заходите в салон «Бурда» в ЖК «Худжанд Сити» на проспекте Р. Набиева и поднимайтесь на 2 этаж. Если едете на такси — называйте «Худжанд Сити» или «рядом с ЗАГСом», оба ориентира хорошо известны водителям.'
+  },
+  {
+    id: 'khujand-khujandi',
+    slug: 'hudzhandi',
+    city: 'Худжанд',
+    address: 'ул. К. Худжанди, 166, Кошонаи Хусн «Мадина», 2 этаж',
+    landmark: 'Ориентир: здание магазинов Diva и Lady Million',
+    altegioUrl: 'https://n1486412.alteg.io',
+    pageTitle: 'Студия STELLA на К. Худжанди 166, Худжанд — лазерная эпиляция',
+    metaDescription:
+      'Студия лазерной эпиляции STELLA в Худжанде: ул. К. Худжанди, 166, Кошонаи Хусн «Мадина», 2 этаж. Здание магазинов Diva и Lady Million. Мастера только женщины.',
+    intro:
+      'Вторая студия STELLA в Худжанде находится в Кошонаи Хусн «Мадина», на втором этаже. Процедуры проводят только женщины, в закрытом кабинете.',
+    howToFind:
+      'Ищите здание магазинов Diva и Lady Million на улице К. Худжанди. Студия на 2 этаже, в Кошонаи Хусн «Мадина».'
   }
 ];
 

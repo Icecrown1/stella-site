@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import Results from '@/components/Results';
 import BookingForm from '@/components/BookingForm';
 import { ZONES, getZoneBySlug } from '@/lib/zones';
+import { firstVisitWaLink } from '@/lib/contacts';
 
 const SITE_URL = 'https://laserstella.com';
 
@@ -49,6 +50,7 @@ export default function ZonePage({ params }: { params: { slug: string } }) {
   const zone = getZoneBySlug(params.slug);
   if (!zone) notFound();
 
+  const firstVisitPrice = zone.slug === 'nogi' ? 150 : 75;
   const otherZones = ZONES.filter((z) => z.slug !== zone.slug);
   const url = `${SITE_URL}/uslugi/${zone.slug}`;
 
@@ -118,11 +120,20 @@ export default function ZonePage({ params }: { params: { slug: string } }) {
               <p className="mt-6 text-ink-900/75 leading-relaxed">{zone.intro}</p>
 
               <a
-                href="#zapis"
-                className="mt-6 inline-block rounded-full bg-crimson-500 px-7 py-3.5 text-sm font-semibold text-sand-50 hover:bg-crimson-600 transition-colors"
+                href={firstVisitWaLink(zone.name, firstVisitPrice)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-block rounded-full bg-crimson-500 px-7 py-4 text-base font-semibold text-sand-50 hover:bg-crimson-600 transition-colors"
               >
-                Записаться на процедуру
+                Первый визит за {firstVisitPrice} сомони
               </a>
+              <p className="mt-2 text-sm text-ink-900/70">
+                По акции для новых клиенток. Или{' '}
+                <a href="#zapis" className="text-crimson-500 underline underline-offset-2">
+                  оставьте номер
+                </a>
+                , вам перезвонят.
+              </p>
 
               <div className="mt-10 rounded-xl2 bg-sand-100 p-6">
                 <h2 className="font-display font-semibold text-lg text-ink-900 mb-2">

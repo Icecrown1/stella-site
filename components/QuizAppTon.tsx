@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { captureSource, track } from '@/lib/analytics';
+import { normalizePhoneDigits } from '@/lib/phone';
 import {
   TONE_ZONES,
   ToneZoneId,
@@ -42,13 +44,6 @@ const BARRIERS: { id: Barrier; label: string }[] = [
 
 const TOTAL_QUESTIONS = 5;
 
-function track(event: string, data?: Record<string, unknown>) {
-  if (typeof window !== 'undefined') {
-    (window as any).dataLayer = (window as any).dataLayer || [];
-    (window as any).dataLayer.push({ event, ...data });
-  }
-}
-
 export default function QuizAppTon() {
   // step: 0 старт, 1..5 вопросы, 6 контакт, 7 результат
   const [step, setStep] = useState(0);
@@ -69,13 +64,7 @@ export default function QuizAppTon() {
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
 
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search);
-    const u: Record<string, string> = {};
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach((k) => {
-      const v = p.get(k);
-      if (v) u[k] = v;
-    });
-    setUtm(u);
+    setUtm(captureSource());
   }, []);
 
   // Таймер брони акционной цены: 30 минут, переживает перезагрузку.
@@ -365,7 +354,7 @@ export default function QuizAppTon() {
                     value={phoneDigits}
                     onChange={(e) =>
                       setPhoneDigits(
-                        e.target.value.replace(/\D/g, '').slice(0, selectedCode.digits)
+                        normalizePhoneDigits(e.target.value, countryCode, selectedCode.digits)
                       )
                     }
                     placeholder={selectedCode.placeholder}
@@ -543,7 +532,7 @@ export default function QuizAppTon() {
                 ⭐ Нам доверяют кожу тысячи клиенток
               </p>
               <p className="mt-2 text-sm text-ink-900/70 leading-relaxed">
-                4 студии в Душанбе и Худжанде · сертифицированные мастера ·
+                5 студий в Душанбе и Худжанде · сертифицированные мастера ·
                 профессиональные составы Likoberon
               </p>
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">

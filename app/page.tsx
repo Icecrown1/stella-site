@@ -10,12 +10,14 @@ import Reviews from "@/components/Reviews";
 import FAQ from "@/components/FAQ";
 import BookingForm from "@/components/BookingForm";
 import Footer from "@/components/Footer";
+import { STUDIOS } from "@/lib/studios";
+import { PHONE_TEL } from "@/lib/contacts";
 
 // ── JSON-LD structured data ──────────────────────────────────────────────────
 //
-// ВАЖНО: адреса студий продублированы из components/Footer.tsx, а цены —
-// из components/Pricing.tsx. Если меняешь адрес/цену в одном месте —
-// обнови и здесь, иначе schema разойдётся с видимым контентом страницы.
+// Студии берутся из lib/studios.ts. Цены продублированы из
+// components/Pricing.tsx: при изменении цены обнови и здесь.
+// FAQ-разметку добавляет components/FAQ.tsx.
 
 const SITE_URL = "https://laserstella.com";
 
@@ -35,43 +37,6 @@ const organizationSchema = {
   sameAs: ["https://www.instagram.com/stella_tajikistan"],
 };
 
-type Studio = {
-  id: string;
-  city: string;
-  streetAddress: string;
-  description: string;
-};
-
-const STUDIOS: Studio[] = [
-  {
-    id: "dushanbe-huseynzoda",
-    city: "Душанбе",
-    streetAddress: "ул. Хусейнзода 29",
-    description:
-      "Студия лазерной эпиляции STELLA рядом с магазином Pari Beauty и рестораном «Оригами», Дом печати.",
-  },
-  {
-    id: "dushanbe-rasulov",
-    city: "Душанбе",
-    streetAddress: "ул. Расулов 9/1",
-    description:
-      "Студия лазерной эпиляции STELLA рядом с фабрикой «Ширин», Дом «Душанбе Сити», ресторан «Терасса».",
-  },
-  {
-    id: "dushanbe-zavkibekova",
-    city: "Душанбе",
-    streetAddress: "ул. Завкибекова, 10, клиника «Гиппократ»",
-    description:
-      "Студия лазерной эпиляции STELLA рядом со стадионом «Спартак», за лабораторией «Гемотест».",
-  },
-  {
-    id: "khujand-nabiev",
-    city: "Худжанд",
-    streetAddress: "проспект Р. Набиева, ЖК «Худжанд Сити», салон «Бурда», 2 этаж",
-    description: "Студия лазерной эпиляции STELLA рядом с ЗАГСом и Хукуматом.",
-  },
-];
-
 // Каждая студия — отдельная валидная сущность HealthAndBeautyBusiness
 // с полем address (а не несуществующим "location" со списком адресов).
 const studioSchemas = STUDIOS.map((studio) => ({
@@ -79,13 +44,14 @@ const studioSchemas = STUDIOS.map((studio) => ({
   "@type": "HealthAndBeautyBusiness",
   "@id": `${SITE_URL}/#${studio.id}`,
   name: "STELLA — лазерная эпиляция",
-  image: `${SITE_URL}/icon.png`,
-  url: SITE_URL,
+  image: `${SITE_URL}${studio.photo ?? "/icon.png"}`,
+  url: `${SITE_URL}/studii/${studio.slug}`,
+  telephone: PHONE_TEL,
   priceRange: "от 75 сомони",
-  description: studio.description,
+  description: studio.metaDescription,
   address: {
     "@type": "PostalAddress",
-    streetAddress: studio.streetAddress,
+    streetAddress: studio.address,
     addressLocality: studio.city,
     addressCountry: "TJ",
   },
@@ -117,61 +83,6 @@ const serviceSchema = {
   },
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Больно ли делать лазерную эпиляцию?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Современные лазеры делают процедуру практически безболезненной — ощущается лёгкое тепло. При высокой чувствительности используем охлаждение и щадящие настройки мощности.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Все ли мастера — женщины?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Да, во всех студиях STELLA процедуры проводят только женщины-косметологи. Это принципиальная позиция студии.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Вызывает ли лазерная эпиляция рак?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Нет. Лазер воздействует точечно на волосяной фолликул через световую энергию и не проникает вглубь тканей — это не рентген и не ионизирующее излучение.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Можно ли делать в интимных зонах?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Да, процедура проводится максимально деликатно и приватно, с уважением к личным границам клиентки.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Сколько процедур нужно для результата?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "В среднем курс состоит из 9 процедур — количество зависит от типа и густоты волос. При покупке курса действует Гарантия гладкости.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Можно ли во время месячных?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Да, это не противопоказание для большинства зон, кроме непосредственно зоны бикини в эти дни — уточните у администратора при записи.",
-      },
-    },
-  ],
-};
-
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -193,7 +104,6 @@ const allSchemas = [
   organizationSchema,
   ...studioSchemas,
   serviceSchema,
-  faqSchema,
   websiteSchema,
 ];
 

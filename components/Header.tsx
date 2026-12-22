@@ -4,6 +4,9 @@ import { useEffect, useState } from 'react';
 import { ChevronDown, Menu, MessageCircle, X } from 'lucide-react';
 import { ZONES } from '@/lib/zones';
 import { REJUVENATION_MIN_PRICE, WHITENING_MIN_PRICE } from '@/lib/procedures';
+import { siteWaLink } from '@/lib/contacts';
+
+const WHATSAPP_LINK = siteWaLink('Хочу записаться на лазерную эпиляцию.');
 
 const NEW_PROCEDURES = [
   { name: 'Лазерное отбеливание', href: '/otbelivanie', price: `от ${WHITENING_MIN_PRICE} сомони` },
@@ -128,7 +131,7 @@ export default function Header() {
 
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <a
-            href="https://wa.me/message/CYJT333P3IPBG1"
+            href={WHATSAPP_LINK}
             aria-label="Написать в WhatsApp"
             target="_blank"
             rel="noopener noreferrer"
@@ -258,7 +261,7 @@ export default function Header() {
                 Записаться
               </a>
               <a
-                href="https://wa.me/message/CYJT333P3IPBG1"
+                href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 rounded-full border border-crimson-500/30 px-5 py-3.5 text-sm font-semibold text-crimson-500"

@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { captureSource, track } from '@/lib/analytics';
+import { PHONE_LABEL, PHONE_TEL } from '@/lib/contacts';
+import { normalizePhoneDigits } from '@/lib/phone';
 import {
   ZONES,
   ZoneId,
@@ -10,7 +13,6 @@ import {
 } from '@/lib/quiz-pricing';
 
 const WHATSAPP_NUMBER = '992977607711';
-const ALTEGIO_KHUJAND = 'https://n1413217.alteg.io';
 
 type Method = 'shave' | 'sugaring' | 'cream' | 'none';
 type Barrier = 'pain' | 'price' | 'shy' | 'doubt' | 'busy';
@@ -39,15 +41,8 @@ const SKINS: { id: string; label: string }[] = [
 
 const TOTAL_QUESTIONS = 6;
 
-function track(event: string, data?: Record<string, unknown>) {
-  if (typeof window !== 'undefined') {
-    (window as any).dataLayer = (window as any).dataLayer || [];
-    (window as any).dataLayer.push({ event, ...data });
-  }
-}
-
 export default function QuizApp() {
-  // step: 0 старт, 1..6 вопросы, 7 контакт, 8 результат
+  // step: -1 для кого план, -2 экран для мужчин, 0 старт, 1..6 вопросы, 7 контакт, 8 результат
   const [step, setStep] = useState(0);
   const [zones, setZones] = useState<ZoneId[]>([]);
   const [method, setMethod] = useState<Method | null>(null);
@@ -89,13 +84,7 @@ export default function QuizApp() {
       : null;
 
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search);
-    const u: Record<string, string> = {};
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach((k) => {
-      const v = p.get(k);
-      if (v) u[k] = v;
-    });
-    setUtm(u);
+    setUtm(captureSource());
   }, []);
 
   const plan = useMemo(() => buildPlan(zones, city ?? 'Душанбе'), [zones, city]);
@@ -216,7 +205,7 @@ export default function QuizApp() {
               className="mx-auto h-16 w-auto"
             />
             <h1 className="mt-8 font-display font-extrabold text-3xl leading-tight text-ink-900">
-              Узнай свой план гладкости за 1 минуту
+              План гладкости для женщин за 1 минуту
             </h1>
             <p className="mt-4 text-ink-900/70 leading-relaxed">
               Ответь на 6 коротких вопросов — и мы посчитаем, какие зоны,
@@ -224,7 +213,7 @@ export default function QuizApp() {
               сколько ты сэкономишь по сравнению с бритьём 💫
             </p>
             <button
-              onClick={() => go(1)}
+              onClick={() => go(-1)}
               className="mt-8 w-full rounded-full bg-crimson-500 py-4 text-base font-semibold text-sand-50 hover:bg-crimson-600 transition-colors"
             >
               Начать
@@ -232,6 +221,36 @@ export default function QuizApp() {
             <p className="mt-3 text-xs text-ink-900/45">
               Бесплатно · без обязательств · результат сразу
             </p>
+          </div>
+        )}
+
+        {/* Отсев до вопросов: студия принимает только женщин */}
+        {step === -1 && (
+          <div>
+            <h2 className="font-display font-bold text-xl text-ink-900 mb-5">
+              Для кого подбираем план?
+            </h2>
+            <div className="space-y-2.5">
+              <Option label="Для меня, я женщина" onClick={() => go(1)} />
+              <Option label="Для мужчины" onClick={() => go(-2)} />
+            </div>
+          </div>
+        )}
+        {step === -2 && (
+          <div>
+            <h2 className="font-display font-bold text-xl text-ink-900">
+              STELLA принимает только женщин
+            </h2>
+            <p className="mt-3 text-ink-900/70 leading-relaxed">
+              Мужчинам мы процедуры не проводим. Но можно подобрать план для
+              жены, сестры или мамы.
+            </p>
+            <button
+              onClick={() => go(1)}
+              className="mt-6 w-full rounded-full bg-crimson-500 py-4 text-base font-semibold text-sand-50"
+            >
+              Подобрать план для неё
+            </button>
           </div>
         )}
 
@@ -388,7 +407,7 @@ export default function QuizApp() {
                     inputMode="numeric"
                     value={phoneDigits}
                     onChange={(e) =>
-                      setPhoneDigits(e.target.value.replace(/\D/g, '').slice(0, 9))
+                      setPhoneDigits(normalizePhoneDigits(e.target.value, '+992', 9))
                     }
                     placeholder="93 364 0290"
                     className="w-full rounded-lg border border-ink-900/15 bg-white/70 px-4 py-3.5 text-[15px] focus:outline-none focus:ring-2 focus:ring-crimson-500"
@@ -523,17 +542,11 @@ export default function QuizApp() {
                 Сообщение с планом подставится автоматически
               </p>
               <a
-                href={
-                  city === 'Худжанд'
-                    ? ALTEGIO_KHUJAND
-                    : 'https://laserstella.com/#zapis'
-                }
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`tel:${PHONE_TEL}`}
                 className="mt-2 block text-center text-xs text-sand-50/70 underline underline-offset-2 hover:text-sand-50"
-                onClick={() => track('quiz_cta_online')}
+                onClick={() => track('quiz_cta_phone')}
               >
-                или выбери время онлайн
+                или позвони: {PHONE_LABEL}
               </a>
             </div>
 
@@ -598,7 +611,7 @@ export default function QuizApp() {
                 <p className="mt-1.5 text-sm text-ink-900/70 leading-relaxed">
                   Порезы, раздражение и вросшие волосы — кожа перестаёт жить в
                   режиме постоянного стресса, а «побриться перед выходом»
-                  исчезает из списка дел насовсем.
+                  постепенно исчезает из списка дел.
                 </p>
               </div>
             ) : method === 'sugaring' ? (
@@ -631,7 +644,7 @@ export default function QuizApp() {
                 <p className="mt-1 font-semibold text-ink-900">Твоё время тоже ресурс</p>
                 <p className="mt-1.5 text-sm text-ink-900/70">
                   ~15 минут в неделю на удаление волос × 5 лет = 65 часов твоей
-                  жизни. Курс освобождает их насовсем.
+                  жизни. После курса большая часть этого времени — твоя.
                 </p>
               </div>
             )}
@@ -657,7 +670,7 @@ export default function QuizApp() {
             </div>
 
             <p className="text-center text-xs text-ink-900/45">
-              4 студии в Таджикистане · сертифицированные мастера · трёхволновой
+              5 студий в Таджикистане · сертифицированные мастера · трёхволновой
               лазер ADSS FG2000B
             </p>
           </div>

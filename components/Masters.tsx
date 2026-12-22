@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import { Star, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { MASTERS } from '@/lib/masters';
 import { STUDIOS } from '@/lib/studios';
+import { reviewsLabel } from '@/lib/plural';
 
 export default function Masters() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -62,8 +63,8 @@ export default function Masters() {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-xs text-ink-900/30">
-                      Фото скоро
+                    <div className="w-full h-full flex items-center justify-center font-display font-bold text-5xl text-crimson-500/50">
+                      {m.name[0]}
                     </div>
                   )}
                 </div>
@@ -84,7 +85,7 @@ export default function Masters() {
                 {m.reviewsCount && (
                   <p className="flex items-center justify-center gap-1 text-xs text-ink-900/70 mt-0.5">
                     <Star size={13} className="fill-crimson-500 text-crimson-500" />
-                    {m.reviewsCount} отзывов
+                    {reviewsLabel(m.reviewsCount)}
                   </p>
                 )}
               </div>

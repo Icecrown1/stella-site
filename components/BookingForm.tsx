@@ -83,10 +83,10 @@ export default function BookingForm({
         })
       });
       setStatus(res.ok ? 'ok' : 'error');
-      track(res.ok ? 'form_sent' : 'form_error', { zone, city });
+      track(res.ok ? 'form_sent' : 'form_error', { city });
     } catch {
       setStatus('error');
-      track('form_error', { zone, city });
+      track('form_error', { city });
     }
   };
 

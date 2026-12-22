@@ -1,14 +1,24 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import Script from 'next/script';
-import { captureSource, track } from '@/lib/analytics';
-
-// Яндекс Метрика включается секретом NEXT_PUBLIC_YM_ID (номер счётчика).
-const RAW_YM_ID = process.env.NEXT_PUBLIC_YM_ID;
-const YM_ID = RAW_YM_ID && /^\d+$/.test(RAW_YM_ID) ? RAW_YM_ID : null;
+import { YM_ID, captureSource, track } from '@/lib/analytics';
 
 export default function SiteEvents() {
+  const pathname = usePathname();
+  const lastPath = useRef(pathname);
+
+  // Переходы внутри сайта идут без перезагрузки, Метрика сама их не видит.
+  // Первый просмотр отправляет init, здесь только следующие страницы.
+  useEffect(() => {
+    if (lastPath.current === pathname) return;
+    const referer = window.location.origin + lastPath.current;
+    lastPath.current = pathname;
+    const ym = (window as any).ym;
+    if (typeof ym === 'function') ym(YM_ID, 'hit', window.location.href, { referer });
+  }, [pathname]);
+
   useEffect(() => {
     captureSource();
 
@@ -36,7 +46,6 @@ export default function SiteEvents() {
     return () => document.removeEventListener('click', onClick, true);
   }, []);
 
-  if (!YM_ID) return null;
   return (
     <Script id="yandex-metrika" strategy="afterInteractive">
       {`(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${YM_ID},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true});`}

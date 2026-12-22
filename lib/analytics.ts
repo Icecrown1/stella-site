@@ -1,5 +1,8 @@
 // Источник визита и события. Источник запоминается на время визита,
 // чтобы метка рекламы не терялась при переходе между страницами.
+// Счётчик Яндекс Метрики «STELLA сайт». Номер не секретный, он виден в коде страницы.
+export const YM_ID = 115283823;
+
 const KEY = 'stella_source';
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
 
@@ -51,6 +54,5 @@ export function track(event: string, data?: Record<string, unknown>) {
   const w = window as any;
   w.dataLayer = w.dataLayer || [];
   w.dataLayer.push({ event, ...data });
-  const id = process.env.NEXT_PUBLIC_YM_ID;
-  if (id && typeof w.ym === 'function') w.ym(Number(id), 'reachGoal', event, data);
+  if (typeof w.ym === 'function') w.ym(YM_ID, 'reachGoal', event, data);
 }

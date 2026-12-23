@@ -51,7 +51,9 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
   if (!post) notFound();
 
   const url = `${SITE_URL}/blog/${post.slug}`;
-  const otherPosts = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+  // Следующие по кругу, чтобы ссылки получала каждая статья, а не только первые.
+  const index = POSTS.indexOf(post);
+  const otherPosts = [1, 2, 3].map((n) => POSTS[(index + n) % POSTS.length]);
   const relatedZones = (post.relatedZoneSlugs ?? [])
     .map((slug) => getZoneBySlug(slug))
     .filter(Boolean);

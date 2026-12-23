@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import Results from '@/components/Results';
 import BookingForm from '@/components/BookingForm';
 import { ZONES, getZoneBySlug } from '@/lib/zones';
+import { POSTS } from '@/lib/posts';
 import { firstVisitWaLink } from '@/lib/contacts';
 
 const SITE_URL = 'https://laserstella.com';
@@ -60,6 +61,7 @@ export default function ZonePage({ params }: { params: { slug: string } }) {
 
   const firstVisitPrice = zone.slug === 'nogi' ? 150 : 75;
   const otherZones = ZONES.filter((z) => z.slug !== zone.slug);
+  const posts = POSTS.filter((p) => p.relatedZoneSlugs?.includes(zone.slug));
   const url = `${SITE_URL}/uslugi/${zone.slug}`;
 
   const serviceSchema = {
@@ -167,6 +169,25 @@ export default function ZonePage({ params }: { params: { slug: string } }) {
                   ))}
                 </div>
               </div>
+
+              {posts.length > 0 && (
+                <div className="mt-10">
+                  <h2 className="font-display font-semibold text-sm text-ink-900/60 uppercase tracking-wide mb-3">
+                    Полезно почитать
+                  </h2>
+                  <div className="flex flex-col gap-2">
+                    {posts.map((p) => (
+                      <a
+                        key={p.slug}
+                        href={`/blog/${p.slug}`}
+                        className="text-crimson-500 font-medium hover:underline"
+                      >
+                        {p.title}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               <div className="mt-10">
                 <h2 className="font-display font-semibold text-sm text-ink-900/60 uppercase tracking-wide mb-3">

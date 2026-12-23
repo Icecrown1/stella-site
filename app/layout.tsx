@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Unbounded, Manrope } from "next/font/google";
 import SiteEvents from "@/components/SiteEvents";
 import StickyCta from "@/components/StickyCta";
+import { CRASH_GUARD_SCRIPT } from "@/lib/crash-guard";
 import "./globals.css";
 
 const display = Unbounded({
@@ -58,6 +59,7 @@ export default function RootLayout({
   return (
     <html lang="ru" className={`${display.variable} ${body.variable}`}>
       <body className="font-body antialiased">
+        <script dangerouslySetInnerHTML={{ __html: CRASH_GUARD_SCRIPT }} />
         {children}
         <StickyCta />
         <SiteEvents />

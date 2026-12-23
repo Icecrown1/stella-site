@@ -4,6 +4,17 @@ const nextConfig = {
   images: {
     unoptimized: true
   },
+  // Второй домен отдавал полную копию сайта: ведём на основной.
+  async redirects() {
+    return [
+      {
+        source: '/:path((?!api/).*)',
+        has: [{ type: 'host', value: '(www\\.)?stellatajikistan\\.com' }],
+        destination: 'https://laserstella.com/:path',
+        permanent: true
+      }
+    ];
+  },
   allowedDevOrigins: [
     '*.replit.dev',
     '*.worf.replit.dev',

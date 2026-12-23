@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Политика конфиденциальности — STELLA",
+  alternates: { canonical: 'https://laserstella.com/privacy' },
   description:
     "Политика обработки персональных данных студии лазерной эпиляции STELLA.",
 };

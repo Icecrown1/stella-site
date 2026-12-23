@@ -10,9 +10,9 @@ const SITE_URL = 'https://laserstella.com';
 const CITY = 'Душанбе' as const;
 
 export const metadata: Metadata = {
-  title: 'Лазерная эпиляция в Душанбе — 3 студии STELLA, Гарантия результата',
+  title: 'Лазерная эпиляция в Душанбе: первый визит от 75 сомони | STELLA',
   description:
-    'Лазерная эпиляция в Душанбе: 3 студии STELLA — ул. Хусейнзода 29, Расулов 9/1, Завкибекова 10. Только мастера-женщины, Гарантия гладкости.',
+    'Первый визит от 75 сомони для новых клиенток. 3 студии STELLA в Душанбе: Хусейнзода 29, Расулова 9/1, Завкибекова 10. Только мастера-женщины, закрытые кабинеты.',
   alternates: { canonical: `${SITE_URL}/dushanbe` }
 };
 
@@ -48,7 +48,10 @@ export default function DushanbePage() {
             <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-ink-900 leading-tight">
               Лазерная эпиляция в Душанбе
             </h1>
-            <p className="mt-6 text-ink-900/75 leading-relaxed max-w-2xl">
+            <p className="mt-4 font-display font-bold text-xl text-crimson-500">
+              Первый визит от 75 сомони
+            </p>
+            <p className="mt-4 text-ink-900/75 leading-relaxed max-w-2xl">
               В Душанбе у STELLA три студии — можно выбрать ту, что ближе к
               дому или работе. Во всех студиях одинаковый прайс, одна и та же
               Гарантия гладкости на курсе, и в каждой процедуры проводят

@@ -18,14 +18,14 @@ const body = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://laserstella.com"),
-  title: "STELLA — лазерная эпиляция в Душанбе и Худжанде",
+  title: "Лазерная эпиляция в Душанбе и Худжанде от 75 сомони | STELLA",
   description:
     "Лазерная эпиляция с Гарантией результата. Первый визит от 75 сомони. Все мастера — женщины, приватность и деликатность. Студии в Душанбе и Худжанде.",
   alternates: {
     canonical: "https://laserstella.com/",
   },
   openGraph: {
-    title: "STELLA — лазерная эпиляция в Душанбе и Худжанде",
+    title: "Лазерная эпиляция в Душанбе и Худжанде от 75 сомони | STELLA",
     description:
       "Лазерная эпиляция с Гарантией результата. Первый визит от 75 сомони. Все мастера — женщины.",
     url: "https://laserstella.com/",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "STELLA — лазерная эпиляция в Душанбе и Худжанде",
+    title: "Лазерная эпиляция в Душанбе и Худжанде от 75 сомони | STELLA",
     description:
       "Лазерная эпиляция с Гарантией результата. Первый визит от 75 сомони.",
     images: ["https://laserstella.com/images/og-cover.jpg"],

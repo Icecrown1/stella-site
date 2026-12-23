@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
   title: 'Публичная оферта — STELLA',
+  alternates: { canonical: 'https://laserstella.com/oferta' },
   description:
     'Условия оказания услуг лазерной эпиляции студией STELLA в Душанбе и Худжанде.'
 };

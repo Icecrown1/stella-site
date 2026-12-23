@@ -13,6 +13,14 @@ export function generateStaticParams() {
   return ZONES.map((zone) => ({ slug: zone.slug }));
 }
 
+// Ссылки на соседние услуги: only ограничивает зоны, где ссылка уместна.
+const RELATED_PAGES: { name: string; href: string; only?: string[] }[] = [
+  { name: 'Всё тело', href: '/uslugi/vsyo-telo' },
+  { name: 'Комплексы зон', href: '/uslugi/kompleksy' },
+  { name: 'Лазерное отбеливание', href: '/otbelivanie', only: ['bikini', 'podmyshki', 'lico'] },
+  { name: 'Лазерное омоложение', href: '/omolozhenie', only: ['lico'] }
+];
+
 export function generateMetadata({
   params
 }: {
@@ -162,7 +170,7 @@ export default function ZonePage({ params }: { params: { slug: string } }) {
 
               <div className="mt-10">
                 <h2 className="font-display font-semibold text-sm text-ink-900/60 uppercase tracking-wide mb-3">
-                  Другие зоны
+                  Другие зоны и процедуры
                 </h2>
                 <div className="flex flex-wrap gap-2">
                   {otherZones.map((z) => (
@@ -172,6 +180,15 @@ export default function ZonePage({ params }: { params: { slug: string } }) {
                       className="rounded-full border border-ink-900/15 px-4 py-2 text-sm text-ink-900/70 hover:border-crimson-500 hover:text-crimson-500 transition-colors"
                     >
                       {z.name}
+                    </a>
+                  ))}
+                  {RELATED_PAGES.filter((p) => !p.only || p.only.includes(zone.slug)).map((p) => (
+                    <a
+                      key={p.href}
+                      href={p.href}
+                      className="rounded-full border border-ink-900/15 px-4 py-2 text-sm text-ink-900/70 hover:border-crimson-500 hover:text-crimson-500 transition-colors"
+                    >
+                      {p.name}
                     </a>
                   ))}
                 </div>

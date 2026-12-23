@@ -3,13 +3,14 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Results from '@/components/Results';
 import BookingForm from '@/components/BookingForm';
+import { firstVisitWaLink } from '@/lib/contacts';
 
 const SITE_URL = 'https://laserstella.com';
 
 export const metadata: Metadata = {
-  title: 'Лазерная эпиляция всего тела в Душанбе — цена от 500 сомони | STELLA',
+  title: 'Лазерная эпиляция всего тела: первый визит 350 сомони | STELLA',
   description:
-    'Сколько стоит лазерная эпиляция всего тела в Душанбе и Худжанде: комплекс «Всё тело» в STELLA — от 500 сомони за процедуру, все зоны за один визит. Гарантия гладкости на курс.',
+    'Всё тело за один визит в Душанбе и Худжанде: первый визит 350 сомони для новых клиенток, дальше от 500 сомони за процедуру. Только мастера-женщины.',
   alternates: { canonical: `${SITE_URL}/uslugi/vsyo-telo` }
 };
 
@@ -120,11 +121,20 @@ export default function VsyoTeloPage() {
               </p>
 
               <a
-                href="#zapis"
-                className="mt-6 inline-block rounded-full bg-crimson-500 px-7 py-3.5 text-sm font-semibold text-sand-50 hover:bg-crimson-600 transition-colors"
+                href={firstVisitWaLink('Всё тело', 350)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-block rounded-full bg-crimson-500 px-7 py-4 text-base font-semibold text-sand-50 hover:bg-crimson-600 transition-colors"
               >
-                Записаться на всё тело
+                Первый визит за 350 сомони
               </a>
+              <p className="mt-2 text-sm text-ink-900/70">
+                По акции для новых клиенток. Или{' '}
+                <a href="#zapis" className="text-crimson-500 underline underline-offset-2">
+                  оставьте номер
+                </a>
+                , вам перезвонят.
+              </p>
 
               <div className="mt-10 rounded-xl2 bg-sand-100 p-6">
                 <h2 className="font-display font-semibold text-lg text-ink-900 mb-2">

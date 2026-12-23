@@ -6,9 +6,9 @@ import BookingForm from '@/components/BookingForm';
 const SITE_URL = 'https://laserstella.com';
 
 export const metadata: Metadata = {
-  title: 'Комплексы зон лазерной эпиляции в Душанбе — от 260 сомони | STELLA',
+  title: 'Комплексы лазерной эпиляции: первый визит от 100 сомони | STELLA',
   description:
-    'Комплексы зон лазерной эпиляции STELLA: бикини + подмышки, ноги + бикини, всё тело. Выгоднее, чем оплачивать зоны по отдельности.',
+    'Бикини + подмышки: первый визит 100 сомони, всё тело: 350 сомони для новых клиенток. Комплексы зон STELLA в Душанбе и Худжанде выгоднее, чем зоны по отдельности.',
   alternates: { canonical: `${SITE_URL}/uslugi/kompleksy` }
 };
 
@@ -16,6 +16,7 @@ const COMPLEXES = [
   {
     name: 'Бикини + подмышки',
     price: 'от 260 сомони',
+    firstVisit: 100,
     photo: '/images/zones/complex-bikini-podymshki.webp',
     note: 'Самый популярный комплекс — обе зоны за один визит.'
   },
@@ -28,6 +29,7 @@ const COMPLEXES = [
   {
     name: 'Всё тело',
     price: 'от 500 сомони',
+    firstVisit: 350,
     photo: '/images/zones/complex-vsyo-telo.webp',
     note: 'Максимальная выгода на процедуру по сравнению с оплатой зон отдельно.',
     href: '/uslugi/vsyo-telo'
@@ -87,6 +89,11 @@ export default function KompleksyPage() {
                       {c.name}
                     </p>
                     <p className="text-crimson-500 font-medium mt-1">{c.price}</p>
+                    {'firstVisit' in c && (
+                      <p className="text-sm font-medium text-ink-900 mt-1">
+                        Первый визит — {c.firstVisit} сомони
+                      </p>
+                    )}
                     <p className="text-sm text-ink-900/60 mt-3">{c.note}</p>
                     {'href' in c && c.href && (
                       <a

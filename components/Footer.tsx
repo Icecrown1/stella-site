@@ -75,6 +75,8 @@ export default function Footer() {
           <p className="text-sm font-semibold text-sand-50 mb-4">Меню</p>
           <ul className="space-y-2 text-sm mb-6">
             <li><a href="/uslugi" className="hover:text-sand-50">Услуги</a></li>
+            <li><a href="/uslugi/vsyo-telo" className="hover:text-sand-50">Всё тело</a></li>
+            <li><a href="/uslugi/kompleksy" className="hover:text-sand-50">Комплексы зон</a></li>
             <li><a href="/otbelivanie" className="hover:text-sand-50">Лазерное отбеливание</a></li>
             <li><a href="/omolozhenie" className="hover:text-sand-50">Лазерное омоложение</a></li>
             <li><a href="/#tseny" className="hover:text-sand-50">Курсы и цены</a></li>

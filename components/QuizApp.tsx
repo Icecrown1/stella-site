@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import TgFirstVisit from '@/components/TgFirstVisit';
 import { captureSource, track } from '@/lib/analytics';
 import { PHONE_LABEL, PHONE_TEL } from '@/lib/contacts';
 import { normalizePhoneDigits } from '@/lib/phone';
@@ -99,9 +98,6 @@ export default function QuizApp() {
   const course9Total = plan.course9Total;
   const savings = spend5y !== null ? spend5y - course9Total : null;
 
-  // Реклама Telegram: метки вида tg_2212_women
-  const fromTgAds = (utm.startapp ?? '').startsWith('tg_');
-
   const phoneComplete = phoneDigits.length === 9;
 
   const go = (n: number) => {
@@ -138,12 +134,15 @@ export default function QuizApp() {
     };
 
     try {
-      await fetch('/api/lead', {
+      const res = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
+      const data = await res.json();
+      if (!data?.ok) track('quiz_error');
     } catch {
+      track('quiz_error');
       // Результат показываем в любом случае (требование ТЗ)
     }
     setSending(false);
@@ -201,10 +200,7 @@ export default function QuizApp() {
     <div className="min-h-screen bg-sand-50 flex flex-col">
       <div className="w-full max-w-md mx-auto px-5 py-8 flex-1">
         {/* Экран 0 — старт */}
-        {step === 0 && fromTgAds && (
-          <TgFirstVisit source={utm.startapp} onQuiz={() => go(-1)} />
-        )}
-        {step === 0 && !fromTgAds && (
+        {step === 0 && (
           <div className="pt-10 text-center">
             <img
               src="/images/logo-crimson-full.webp"

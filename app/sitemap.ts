@@ -45,6 +45,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
+  const quizPages: MetadataRoute.Sitemap = ["quiz", "quiz-ton", "quiz-kg"].map(
+    (slug) => ({
+      url: `${SITE_URL}/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })
+  );
+
   return [
     {
       url: SITE_URL,
@@ -105,6 +114,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...otzyvyPage,
     ...studiiHub,
     ...studioPages,
+    ...quizPages,
     {
       url: `${SITE_URL}/privacy`,
       lastModified: new Date(),
